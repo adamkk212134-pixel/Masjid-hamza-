@@ -1,0 +1,9 @@
+{
+  "name": "Masjid Hamza, Bradford",
+  "short_name": "Masjid Hamza",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#071a15",
+  "theme_color": "#071a15",
+  "icons": [{ "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

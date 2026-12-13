@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prayer times display · Masjid Hamza</title>
+<script>document.documentElement.className="js"</script>
+<meta name="description" content="Full-screen prayer times display for a screen inside Masjid Hamza.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23071a15'/%3E%3Cpath d='M12 37V26c0-7 5.5-10.5 12-17 6.5 6.5 12 10 12 17v11M19 37v-6a5 5 0 0 1 10 0v6M9 37h30' fill='none' stroke='%23d9b56c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon.svg">
+<meta name="theme-color" content="#071a15">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  html, body { height: 100%; }
+  body.display { background: radial-gradient(1200px 700px at 50% -10%, #1c6b55 0%, transparent 60%), linear-gradient(180deg, var(--night), var(--deep)); color: #fff; overflow: hidden; }
+  .d-wrap { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; gap: 2vh; padding: 3vh 3vw; position: relative; }
+  .d-wrap::before { content: ''; position: absolute; inset: 0; background: var(--pattern); opacity: .07; pointer-events: none; }
+  .d-top { display: flex; justify-content: space-between; align-items: center; gap: 2vw; position: relative; }
+  .d-name { font: 600 4.2vw/1 var(--serif); }
+  .d-name em { color: var(--gold); font-weight: 500; }
+  .d-date { font-size: 1.5vw; color: rgba(255,255,255,.8); margin-top: .8vh; }
+  .d-date b { color: var(--gold-soft); font-weight: 500; }
+  .d-clock { font: 600 7.5vw/1 var(--serif); font-variant-numeric: tabular-nums; color: var(--gold-soft); white-space: nowrap; }
+  .d-clock small { font: 500 2vw var(--sans); margin-left: .5vw; opacity: .75; }
+  .d-slots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.2vw; align-items: stretch; position: relative; }
+  .d-slots .slot { display: flex; flex-direction: column; justify-content: center; border-radius: 9vw 9vw 1.6vw 1.6vw; padding: 5vh .5vw 3vh; transform: none; }
+  .d-slots .slot .ar { font-size: 2.4vw; }
+  .d-slots .slot h3 { font-size: 2.9vw; }
+  .d-slots .slot .lbl { display: block; font-size: .9vw; letter-spacing: .22em; text-transform: uppercase; margin-bottom: .6vh; }
+  .d-slots .slot-begins { margin-top: 2.5vh; padding-top: 2.5vh; }
+  .d-slots .slot-begins b { font-size: 2.2vw; }
+  .d-slots .slot-jamaat { margin-top: 2vh; }
+  .d-slots .slot-jamaat b { font-size: 4.2vw; }
+  .d-slots .slot small { font-size: 1.1vw; }
+  .d-slots .slot.is-past { opacity: .82; }
+  .d-slots .notice { grid-column: 1 / -1; align-self: center; font-size: 2vw; text-align: center; }
+  .d-foot { display: flex; justify-content: space-between; align-items: center; gap: 2vw; font-size: 1.7vw; color: rgba(255,255,255,.8); position: relative; border-top: 1px solid var(--line); padding-top: 2vh; }
+  .d-foot b { color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+  .d-foot .next b { font: 600 2.6vw var(--serif); }
+  @media (orientation: portrait) {
+    .d-slots { grid-template-columns: repeat(2, 1fr); }
+    .d-name { font-size: 7vw; } .d-date { font-size: 3vw; } .d-clock { font-size: 11vw; } .d-clock small { font-size: 3vw; }
+    .d-slots .slot { border-radius: 3vw; padding: 2vh 1vw; }
+    .d-slots .slot h3 { font-size: 5vw; } .d-slots .slot .ar { font-size: 4vw; } .d-slots .slot-begins b { font-size: 3.6vw; } .d-slots .slot-jamaat b { font-size: 7vw; } .d-slots .slot .lbl { font-size: 1.8vw; } .d-slots .slot small { font-size: 2vw; }
+    .d-foot { font-size: 3vw; flex-direction: column; } .d-foot .next b { font-size: 4.4vw; }
+  }
+</style>
+</head>
+<body class="display">
+<div class="d-wrap" id="display">
+  <div class="d-top">
+    <div><div class="d-name">Masjid <em>Hamza</em></div><div class="d-date"><span id="d-date"></span> · <b id="d-hijri"></b></div></div>
+    <div class="d-clock" id="d-clock"></div>
+  </div>
+  <div class="d-slots" id="d-slots"></div>
+  <div class="d-foot"><span class="next" id="d-next"></span><span id="d-jumma"></span></div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/times.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
