@@ -257,6 +257,12 @@
   if ($('week-body')) renderWeek();
   if ($('months')) renderTimetable();
   wireReveal();
+  // calendar subscription links need the site's full address
+  if ($('cal-apple') && /^https?:$/.test(location.protocol)) {
+    const feed = location.host + location.pathname.replace(/[^/]*$/, '') + 'jamaat.ics';
+    $('cal-apple').href = 'webcal://' + feed;
+    $('cal-google').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent('webcal://' + feed);
+  }
   if ($('display')) { if (renderDisplay()) setInterval(renderDisplay, 1000); }
   applyConfig();
   wireCopy();

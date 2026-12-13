@@ -7,6 +7,7 @@ Static site for Masjid Hamza (Tarteel ul Quran), Bradford. No build step: open `
 - `donate.html` – new building appeal and bank details
 - `display.html` – full-screen times display for a TV or tablet inside the masjid
 - `js/config.js` – settings: online donation link, announcement banner, Islamic date adjustment
+- `jamaat.ics` – calendar of every jamaat with a 5-minute reminder; rebuild with `node tools/make-calendar.js` after changing times, and once a year
 - `js/times.js` – all prayer times, transcribed from the printed timetables. Edit times here.
 
 A `?` in `js/times.js` marks a time that couldn't be read from the printed sheet; the site shows a dash for it.

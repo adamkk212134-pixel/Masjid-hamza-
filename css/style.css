@@ -349,3 +349,21 @@ table.tt.wk { min-width: 560px; font-size: 1rem; }
 .online p.soon { margin: 0; padding: .9rem 1.1rem; border: 1px dashed rgba(17, 68, 55, .3); border-radius: 14px; }
 .online .btn { font-size: 1.05rem; padding: 1rem 1.8rem; }
 @media (max-width: 860px) { .foot-btns { width: 100%; } .foot-btns .btn { flex: 1; justify-content: center; } }
+
+/* ================= jamaat reminders ================= */
+.alerts { padding-top: 0; }
+.alert-card { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; background: linear-gradient(150deg, var(--emerald), var(--night)); color: #fff; border: 1px solid var(--line); border-radius: 30px; padding: clamp(1.6rem, 4vw, 3rem); position: relative; overflow: hidden; }
+.alert-card::before { content: ''; position: absolute; inset: 0; background: var(--pattern); opacity: .07; }
+.alert-card > * { position: relative; }
+.alert-card .eyebrow { color: var(--gold); }
+.alert-card h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+.alert-card h2 em { color: var(--gold); font-weight: 500; }
+.alert-card p { color: rgba(255, 255, 255, .78); max-width: 38rem; }
+.alert-btns { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+.alert-note { font-size: .85rem; margin: 1.2rem 0 0; }
+.alert-note b { color: var(--gold-soft); }
+.alert-note a { color: var(--gold-soft); }
+.bell svg { width: clamp(110px, 16vw, 180px); height: auto; animation: ring 4s ease-in-out infinite; transform-origin: 50% 20%; }
+@keyframes ring { 0%, 86%, 100% { transform: rotate(0); } 89% { transform: rotate(9deg); } 92% { transform: rotate(-8deg); } 95% { transform: rotate(5deg); } 98% { transform: rotate(-3deg); } }
+@media (max-width: 720px) { .alert-card { grid-template-columns: 1fr; } .bell { display: none; } .alert-btns .btn { width: 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .bell svg { animation: none; } }
