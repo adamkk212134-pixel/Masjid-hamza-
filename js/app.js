@@ -57,7 +57,7 @@
 
     if (!day) {
       $('next-body').innerHTML = '';
-      $('prayers').innerHTML = '<div class="notice"><b>' + T.MONTH_NAMES[n.m] + ' timetable coming soon.</b><br>This month\'s times haven\'t been added to the website yet. Please check the notice board at the masjid or call 01274 490806.</div>';
+      $('prayers').innerHTML = '<div class="notice"><b>' + T.MONTH_NAMES[n.m] + ' timetable coming soon.</b><br>This month\'s times haven\'t been added to the website yet. Please check the notice board at the masjid or call 07976 954321.</div>';
       document.querySelector('.slots-head').style.display = 'none';
       $('extras').innerHTML = '';
       return;
@@ -128,7 +128,7 @@
       $('tt-title').textContent = T.MONTH_NAMES[shown] + ' ' + y;
       const box = $('tt-body');
       if (!T.hasMonth(shown)) {
-        box.innerHTML = '<div class="empty-month"><h3>' + T.MONTH_NAMES[shown] + ' timetable coming soon</h3>Please check the notice board at the masjid or call 01274 490806.</div>';
+        box.innerHTML = '<div class="empty-month"><h3>' + T.MONTH_NAMES[shown] + ' timetable coming soon</h3>Please check the notice board at the masjid or call 07976 954321.</div>';
         $('tt-note').textContent = '';
         return;
       }
